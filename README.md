@@ -15,9 +15,30 @@ Mario Putti (University of Padova, Italy; putti@math.unipd.it).
 
 ### What is this repository for? ###
 
-* Quick summary
-* Version
-* [Learn Markdown](https://bitbucket.org/tutorials/markdowndemo)
+* Quick summary: a copy of the CATHY source code, used by [pyCATHY](https://github.com/BenjMy/pycathy_wrapper),
+  with the user guide, the primer and the Weill et al. (2011) test case.
+* Version: December 2026, commit [`9c54016`](https://github.com/matteo-camporese/CATHY/commit/9c54016) of Matteo
+  Camporese's repository. `src/` is an unmodified copy; `runs/` differs only in `runs/weilletal/input/soil`.
+* Reference repositories, with the full history and the latest version:
+  [GitHub](https://github.com/matteo-camporese/CATHY) and [Bitbucket](https://bitbucket.org/cathy1_0/cathy).
+
+### What changed since the February 2022 version? ###
+
+The December 2026 changes are described in the revision history at the top of `src/cathy_main.f`, with the suggested
+settings for coupled runs. They have been checked for coupled flow only, not with transport.
+
+* Surface-subsurface coupling: the exchange is passed to the routing as a volume, and water films and negative cell
+  volumes are tracked.
+* Surface routing: the outflow of a cell is limited by the water available, with two fixes to the Muskingum-Cunge scheme.
+* Van Genuchten curves with air entry (Ippisch et al., 2006), active if `IVGHU = 0` and `-1 < HUPSIA < 0` in the soil file.
+* Time steps land exactly on the output times `TIMPRT`.
+* Recharge and storage: `recharge.f` rewritten, with new outputs `fort.333` and `fort.888`. The surface mass balance of
+  coupled runs is written to `fort.901`.
+* `hgatmsf`: the `RET. FLUX` column is now the infiltration at saturated or ponded surface nodes minus the return flow,
+  so return flow has a negative sign. The column header has not changed.
+
+The February 2022 version is commit
+[`ef54607`](https://github.com/CATHY-Org/CATHY_src_org/tree/ef54607df776dbb6f7d974329e5f72a276403d5c) of this repository.
 
 ### How do I get set up? ###
 
