@@ -44,11 +44,12 @@ C
          DO J=NSTR,1,-1
             INOD1=I+J*NNOD
             INOD2=I+(J-1)*NNOD
-            TWS(I) = TWS(I) + SWNEW(INOD1)*VOLNOD(INOD1)*PNODI(INOD1)
             SWNEW(INOD1)=VGPNOT(INOD1)*FVGSE(PNEW(INOD1),INOD1)+
      &                   VGRMC(INOD1)/PNODI(INOD1)
             SWNEW(INOD2)=VGPNOT(INOD2)*FVGSE(PNEW(INOD2),INOD2)+
      &                   VGRMC(INOD2)/PNODI(INOD2)
+C  after SWNEW is calculated: at J=NSTR it is not set before this point
+            TWS(I) = TWS(I) + SWNEW(INOD1)*VOLNOD(INOD1)*PNODI(INOD1)
             SWTIMEP(INOD1)=VGPNOT(INOD1)*FVGSE(PTIMEP(INOD1),INOD1)+
      &                   VGRMC(INOD1)/PNODI(INOD1)
             SWTIMEP(INOD2)=VGPNOT(INOD2)*FVGSE(PTIMEP(INOD2),INOD2)+
