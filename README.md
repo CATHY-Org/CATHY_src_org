@@ -18,9 +18,23 @@ Mario Putti (University of Padova, Italy; putti@math.unipd.it).
 * Quick summary: a copy of the CATHY source code, used by [pyCATHY](https://github.com/BenjMy/pycathy_wrapper),
   with the user guide, the primer and the Weill et al. (2011) test case.
 * Version: December 2026, commit [`9c54016`](https://github.com/matteo-camporese/CATHY/commit/9c54016) of Matteo
-  Camporese's repository. `src/` is an unmodified copy; `runs/` differs only in `runs/weilletal/input/soil`.
+  Camporese's repository, **with two corrections** (see below). `runs/` differs only in `runs/weilletal/input/soil`.
+  The unmodified copy is in the `main` branch once the December 2026 update is merged.
 * Reference repositories, with the full history and the latest version:
   [GitHub](https://github.com/matteo-camporese/CATHY) and [Bitbucket](https://bitbucket.org/cathy1_0/cathy).
+
+### Corrections in this branch ###
+
+These corrections are not part of Matteo Camporese's version.
+
+* `src/recharge.f`: the total water storage (`fort.333`, `fort.888`) was NaN or too low, because the bottom layer was used
+  before it was calculated.
+* `src/cathy_main.f`: the outlet discharge had artificial peaks after a time step was shortened, because the remainder of
+  the surface-subsurface exchange was added to the next step all at once. It is now applied at its own rate. The volume
+  is unchanged. Rises of about 5% in one step remain with `DTMAX = 100` s in the Weill case.
+
+Known problem, not corrected: with heavy rain on a dry slope and long time steps, infiltration can take more water than
+the surface cells hold, and the water balance is wrong. It was not seen with `DTMAX = 10` s.
 
 ### What changed since the February 2022 version? ###
 
